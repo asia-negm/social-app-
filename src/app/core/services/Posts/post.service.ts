@@ -22,13 +22,13 @@ export class PostService  {
 
 GetAllPosts():Observable<any>{
   return this._HttpClient
-  .get<any>(`${environment.baseURL}/posts` , this.getHeaders())
+  .get<any>(`${environment.baseURL}/posts` )
   .pipe(tap((res) => this.posts.set(res.data.posts)))
 }
 
 CreatPost(data:FormData):Observable<any>{
   return this._HttpClient.post<any>(
-  `${environment.baseURL}/posts`, data, this.getHeaders()
+  `${environment.baseURL}/posts`, data
   )
 }
 
@@ -37,7 +37,7 @@ GetSinlgePost(postId:string):Observable<any>{
 }
 GetFollowSuggestion():Observable<any>{
   return this._HttpClient
-  .get<any>(`${environment.baseURL}/users/suggestions?limit=5 `, this.getHeaders())
+  .get<any>(`${environment.baseURL}/users/suggestions?limit=5 `)
   .pipe(tap((res) => this.suggestions.set(res.data.suggestions)))
 }
 
