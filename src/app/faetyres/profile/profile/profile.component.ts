@@ -15,6 +15,7 @@ import { PostService } from '../../../core/services/Posts/post.service';
 export class ProfileComponent implements OnInit {
   private _ProfileService = inject(ProfileService)
   private _PostService = inject(PostService)
+
   profile=this._ProfileService.profile;
   myPosts = signal<IPost[]>([])
 
@@ -33,19 +34,18 @@ export class ProfileComponent implements OnInit {
     })
   }
 
-  loadMyPosts(userId: string):void{
-    this._PostService.GetAllPosts().subscribe({
+  loadMyPosts(userId:string):void{
+    this._PostService.GetUserPosts(userId).subscribe({
       next:(res) =>{
-        this.myPosts.set(
-          res.data.posts.filter(
-            (post:IPost) => post.user._id === userId
-          )
-        );
+        this.myPosts.set(res.data.posts)
       },
       error:(err)=>{
-        console.error('Posts Request Faild :' , err)
+    console.error('Posts request failed:', err)
       },
     });  }
+
+
+
 
 
 }

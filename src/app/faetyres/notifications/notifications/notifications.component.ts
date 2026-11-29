@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
+import { NotificationsService } from '../../../core/services/notifications/notifications.service';
 
 @Component({
   selector: 'app-notifications',
@@ -6,4 +7,13 @@ import { Component } from '@angular/core';
   templateUrl: './notifications.component.html',
   styleUrl: './notifications.component.css',
 })
-export class NotificationsComponent {}
+export class NotificationsComponent implements OnInit{
+private _NotificationsService = inject(NotificationsService);
+notifications = this._NotificationsService.notifications;
+
+ngOnInit(): void {
+  
+}
+
+
+}

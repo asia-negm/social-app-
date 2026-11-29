@@ -40,5 +40,10 @@ GetFollowSuggestion():Observable<any>{
   .get<any>(`${environment.baseURL}/users/suggestions?limit=5 `, this.getHeaders())
   .pipe(tap((res) => this.suggestions.set(res.data.suggestions)))
 }
+
+GetUserPosts(userId:string):Observable<any>{
+  return this._HttpClient.get(`${environment.baseURL}//users/${userId}/posts`)
+
+}
 }
 
