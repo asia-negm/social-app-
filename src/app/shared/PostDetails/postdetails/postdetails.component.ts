@@ -6,10 +6,11 @@ import { PostComponent } from '../../../faetyres/feeds/feeds/posts/post/post.com
 import { PostCommentComponent } from '../../../faetyres/feeds/feeds/posts/comment/post-comment/post-comment.component';
 import { RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
+import { CreatCommentComponent } from '../../component/creat-comment/creat-comment/creat-comment.component';
 
 @Component({
   selector: 'app-postdetails',
-  imports: [PostComponent, PostCommentComponent ,RouterLink, DatePipe],
+  imports: [PostComponent, PostCommentComponent, RouterLink, DatePipe, CreatCommentComponent],
   templateUrl: './postdetails.component.html',
   styleUrl: './postdetails.component.css',
 })

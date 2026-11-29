@@ -1,12 +1,13 @@
 import { Component , signal , inject} from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { PostService } from '../../../../core/services/Posts/post.service';
+import { CreatCommentComponent } from '../../creat-comment/creat-comment/creat-comment.component';
 
 
 
 @Component({
   selector: 'app-creat-post',
-  imports: [ReactiveFormsModule ],
+  imports: [ReactiveFormsModule, CreatCommentComponent],
   templateUrl: './creat-post.component.html',
   styleUrl: './creat-post.component.css',
 })

@@ -1,10 +1,11 @@
 import { Component, inject, input, OnInit , signal} from '@angular/core';
 import { CommentAndRepliesService } from '../../../../../../core/services/CommentAndReplies/comment-and-replies.service';
 import { IComment } from '../../../../../../core/models/icomment.interface';
+import { CreatCommentComponent } from '../../../../../../shared/component/creat-comment/creat-comment/creat-comment.component';
 
 @Component({
   selector: 'app-post-comment',
-  imports: [],
+  imports: [CreatCommentComponent],
   templateUrl: './post-comment.component.html',
   styleUrl: './post-comment.component.css',
 })
