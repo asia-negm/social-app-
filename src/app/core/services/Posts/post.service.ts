@@ -45,5 +45,12 @@ GetUserPosts(userId:string):Observable<any>{
   return this._HttpClient.get(`${environment.baseURL}//users/${userId}/posts`)
 
 }
+DeletePost(postId:string):Observable<any>{
+  return this._HttpClient.delete(`${environment.baseURL}/posts/${postId}`)
+}
+UpdatePost(postId:string , data: FormData):Observable<any>{
+  return this._HttpClient.put(`${environment.baseURL}/posts/${postId}` , data)
+}
+
 }
 

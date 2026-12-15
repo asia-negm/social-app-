@@ -1,4 +1,4 @@
-<div class="flex items-start gap-3">
+<form class="flex items-start gap-3" (ngSubmit)="submitComment()">
 
   <!-- Avatar -->
   <div class="size-11 shrink-0 rounded-full bg-linear-to-br from-[#020d19] to-[#07559a]
@@ -15,6 +15,7 @@
               aria-label="Write a comment"
               class="w-full flex-1 resize-none border-0 bg-transparent text-[#26364b]
                      placeholder:text-[#6b7f9b] outline-none"
+              [value]="content()"
               (input)="content.set($any($event.target).value)"></textarea>
 
     <div class="mt-2 flex items-center justify-between">
@@ -30,12 +31,16 @@
         </button>
       </div>
 
-      <button type="button" aria-label="Send comment"
-              [disabled]="!content().trim()"
+      <button type="submit" aria-label="Send comment"
+              [disabled]="!content().trim() || submitting()"
               class="size-11 rounded-full bg-[#91bcfb] text-white transition
                      hover:bg-[#75aafa] disabled:cursor-not-allowed">
-        <i class="fa-regular fa-paper-plane"></i>
+        @if (submitting()) { <i class="fa-solid fa-spinner fa-spin"></i> }
+        @else { <i class="fa-regular fa-paper-plane"></i> }
       </button>
     </div>
+    @if (errorMessage()) {
+      <p class="mt-2 text-sm text-rose-600" role="alert">{{ errorMessage() }}</p>
+    }
   </div>
-</div>
+</form>

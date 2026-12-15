@@ -40,7 +40,7 @@
    }
    <section class="comments-panel" aria-label="Product comments">
   <div class="comments-head">
-    <app-creat-comment></app-creat-comment>
+    <app-creat-comment [postId]="postId()" (commentCreated)="getPostComments()"></app-creat-comment>
   </div>
  </section>
   </div>

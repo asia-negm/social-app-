@@ -43,9 +43,4 @@ export class ProfileComponent implements OnInit {
     console.error('Posts request failed:', err)
       },
     });  }
-
-
-
-
-
 }

@@ -22,6 +22,13 @@ profile = signal<IProfile | null>(null);
 GetMyProfile():Observable<any>{
   return this._HttpClient
   .get<any>(`${environment.baseURL}/users/profile-data` , this.getHeaders())
-
+}
+ChangePassword(currentPassword:string , newPassword:string):Observable<any>{
+  const token = localStorage.getItem('token') ?? '';
+  return this._HttpClient.patch(
+    `${environment.baseURL}/users/change-password`,
+    { currentPassword, newPassword },
+    { headers: { Authorization: `Bearer ${token}` } },
+  );
 }
 }
